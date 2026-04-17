@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #1f2937;
+            text-align: center;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            max-width: 360px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #4f46e5, #7c3aed, #ec4899);
+        }
+
+        .card h2 {
+            margin-bottom: 0.4rem;
+            color: #111827;
+            font-size: 1.3rem;
+            text-align: center;
+        }
+
+        .summary {
+            margin-bottom: 0.8rem;
+            padding: 0.6rem 0.7rem;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #3730a3;
+            border: 1px solid #cbd5e1;
+        }
+
+        .summary strong {
+            color: #111827;
+        }
+
+        .field {
+            margin-bottom: 0.6rem;
+            text-align: left;
+            position: relative;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 700;
+            color: #374151;
+            font-size: 0.85rem;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 10px 42px 10px 14px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            background: #f8fafc;
+            transition: all 0.3s ease;
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        .field input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+            background: #ffffff;
+        }
+
+        .field input::placeholder {
+            color: #9ca3af;
+        }
+
+        .field .icon {
+            position: absolute;
+            right: 14px;
+            bottom: 11px;
+            color: #6b7280;
+            font-size: 1.1rem;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .row {
+            display: flex;
+            gap: 0.5rem;
+            align-items: flex-end;
+        }
+
+        .field select {
+            width: 100%;
+            padding: 10px 42px 10px 14px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            background: #f8fafc;
+            transition: all 0.3s ease;
+            appearance: none;
+            box-sizing: border-box;
+        }
+
+        .field select:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+            background: #ffffff;
+        }
+
+        .row .field {
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .error-list {
+            margin-bottom: 1.2rem;
+            padding: 1.2rem 1.2rem;
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(252, 165, 165, 0.2);
+        }
+
+        .error-list li {
+            margin-bottom: 0.4rem;
+            list-style-type: disc;
+            margin-left: 1rem;
+        }
+
+        button {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            width: 100%;
+            margin-top: 0.4rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(79, 70, 229, 0.2);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .note {
+            margin-top: 0.7rem;
+            color: #475569;
+            font-size: 0.82rem;
+            line-height: 1.3;
+            text-align: center;
+        }
+
+        .card-preview {
+            margin-bottom: 0.6rem;
+            padding: 0.6rem 0.65rem;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-radius: 8px;
+            color: white;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+
+        .card-preview .chip {
+            width: 40px;
+            height: 30px;
+            background: #ffd700;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-preview .card-number {
+            font-size: 1rem;
+            letter-spacing: 1.8px;
+            margin-bottom: 0.4rem;
+        }
+
+        .card-preview .card-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 12px;
+                margin: 10px;
+            }
+
+            .row {
+                flex-direction: column;
+                gap: 0.4rem;
+            }
+
+            .card h2 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="card">
+        <h2>Booking Payment</h2>
+        <div class="summary">
+            <p><strong>Booking ID:</strong> {{ bid }}</p>
+            <p><strong>Total Amount:</strong> ₹{{ amount_display }}</p>
+        </div>
+
+        <!-- Card Preview -->
+        <div class="card-preview">
+            <div class="chip"></div>
+            <div class="card-number" id="preview-number">**** **** **** ****</div>
+            <div class="card-details">
+                <span id="preview-expiry">MM/YY</span>
+                <span id="preview-cvv">CVV ***</span>
+            </div>
+        </div>
+
+        {% if errors %}
+            <div class="error-list">
+                <strong>Please fix the following:</strong>
+                <ul>
+                    {% for error in errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'payment_success' %}">
+            {% csrf_token %}
+            <input type="hidden" name="bid" value="{{ bid }}">
+            <div class="field">
+                <label for="card_number">Card Number</label>
+                <input id="card_number" name="card_number" type="text" placeholder="4111 1111 1111 1111" inputmode="numeric" maxlength="19" pattern="[0-9 ]{16,19}" value="{{ card_number|default:'' }}" required>
+                <span class="icon">💳</span>
+            </div>
+            <div class="row">
+                <div class="field">
+                    <label for="expiry_month">Expiry Month</label>
+                    <select id="expiry_month" name="expiry_month" required>
+                        <option value="">Month</option>
+                        <option value="01" {% if expiry_month == '01' %}selected{% endif %}>01</option>
+                        <option value="02" {% if expiry_month == '02' %}selected{% endif %}>02</option>
+                        <option value="03" {% if expiry_month == '03' %}selected{% endif %}>03</option>
+                        <option value="04" {% if expiry_month == '04' %}selected{% endif %}>04</option>
+                        <option value="05" {% if expiry_month == '05' %}selected{% endif %}>05</option>
+                        <option value="06" {% if expiry_month == '06' %}selected{% endif %}>06</option>
+                        <option value="07" {% if expiry_month == '07' %}selected{% endif %}>07</option>
+                        <option value="08" {% if expiry_month == '08' %}selected{% endif %}>08</option>
+                        <option value="09" {% if expiry_month == '09' %}selected{% endif %}>09</option>
+                        <option value="10" {% if expiry_month == '10' %}selected{% endif %}>10</option>
+                        <option value="11" {% if expiry_month == '11' %}selected{% endif %}>11</option>
+                        <option value="12" {% if expiry_month == '12' %}selected{% endif %}>12</option>
+                    </select>
+                    <span class="icon">📅</span>
+                </div>
+                <div class="field">
+                    <label for="expiry_year">Expiry Year</label>
+                    <select id="expiry_year" name="expiry_year" required>
+                        <option value="">Year</option>
+                        <option value="2026" {% if expiry_year == '2026' %}selected{% endif %}>2026</option>
+                        <option value="2027" {% if expiry_year == '2027' %}selected{% endif %}>2027</option>
+                        <option value="2028" {% if expiry_year == '2028' %}selected{% endif %}>2028</option>
+                        <option value="2029" {% if expiry_year == '2029' %}selected{% endif %}>2029</option>
+                        <option value="2030" {% if expiry_year == '2030' %}selected{% endif %}>2030</option>
+                        <option value="2031" {% if expiry_year == '2031' %}selected{% endif %}>2031</option>
+                        <option value="2032" {% if expiry_year == '2032' %}selected{% endif %}>2032</option>
+                        <option value="2033" {% if expiry_year == '2033' %}selected{% endif %}>2033</option>
+                        <option value="2034" {% if expiry_year == '2034' %}selected{% endif %}>2034</option>
+                        <option value="2035" {% if expiry_year == '2035' %}selected{% endif %}>2035</option>
+                    </select>
+                    <span class="icon">🗓️</span>
+                </div>
+                <div class="field">
+                    <label for="cvv">CVV</label>
+                    <input id="cvv" name="cvv" type="password" placeholder="123" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" value="{{ cvv|default:'' }}" required>
+                    <span class="icon">🔒</span>
+                </div>
+            </div>
+            <button type="submit">Confirm Payment</button>
+        </form>
+        <p class="note">This is a demo payment flow. Enter card number, expiry month, expiry year and CVV to confirm your booking.</p>
+    </div>
+
+    <script>
+        // Live card preview update
+        document.getElementById('card_number').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            let formatted = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+            e.target.value = formatted;
+            document.getElementById('preview-number').textContent = formatted || '**** **** **** ****';
+        });
+
+        function updateExpiryPreview() {
+            const month = document.getElementById('expiry_month').value;
+            const year = document.getElementById('expiry_year').value;
+            const yearShort = year ? year.slice(-2) : 'YY';
+            document.getElementById('preview-expiry').textContent = month ? `${month}/${yearShort}` : 'MM/YY';
+        }
+
+        document.getElementById('expiry_month').addEventListener('change', updateExpiryPreview);
+        document.getElementById('expiry_year').addEventListener('change', updateExpiryPreview);
+
+        document.getElementById('cvv').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            e.target.value = value;
+            document.getElementById('preview-cvv').textContent = `CVV ${'*'.repeat(value.length) || '***'}`;
+        });
+
+        updateExpiryPreview();
+    </script>
+
+
+</body>
+</html>
